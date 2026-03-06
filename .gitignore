@@ -1,0 +1,34 @@
+# Environment
+.env
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+
+# Security - NEVER commit these
+server/certs/*.pem
+server/certs/*.key
+server/certs/*.crt
+server/data/keys/
+server/data/db/*.db
+server/data/db/*.db-journal
+server/data/logs/
+server/data/backups/
+server/data/uploads/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Distribution
+dist/
+build/
+*.egg-info/
