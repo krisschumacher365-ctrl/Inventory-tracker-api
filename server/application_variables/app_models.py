@@ -17,9 +17,11 @@ Example:
 """
 
 # Import your custom models below this line:
-# from app.models.your_model import YourModel
+from app.models.category import Category
+from app.models.product import Product
 
 # List all custom model classes for easy reference
 CUSTOM_MODELS: list = [
-    # YourModel,
+    Category,
+    Product,
 ]

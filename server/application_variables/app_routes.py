@@ -30,8 +30,12 @@ Example:
 
 # Add your route modules here
 CUSTOM_ROUTES: list[dict] = [
-    # {
-    #     "module": "app.routes.your_module",
-    #     "attr": "router",
-    # },
+    {
+        "module": "app.routes.categories",
+        "attr": "router",
+    },
+    {
+        "module": "app.routes.products",
+        "attr": "router",
+    },
 ]
