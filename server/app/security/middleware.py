@@ -38,6 +38,9 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
             "form-action 'self'"
         )
 
+        # ── Legacy XSS Protection (for older browsers) ────────────────
+        response.headers["X-XSS-Protection"] = "1; mode=block"
+
         # ── Prevent Clickjacking ─────────────────────────────────────
         response.headers["X-Frame-Options"] = "DENY"
 

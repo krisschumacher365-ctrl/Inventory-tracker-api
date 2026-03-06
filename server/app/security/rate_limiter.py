@@ -130,7 +130,7 @@ def _create_limiter(max_requests: int, window_seconds: int = 60):
 
 # Module-level rate limiter instances
 _global_limiter = _create_limiter(max_requests=settings.RATE_LIMIT_PER_MINUTE)
-_auth_limiter = _create_limiter(max_requests=10)  # Stricter for auth
+_auth_limiter = _create_limiter(max_requests=20)  # Stricter for auth
 
 
 class RateLimitMiddleware(BaseHTTPMiddleware):

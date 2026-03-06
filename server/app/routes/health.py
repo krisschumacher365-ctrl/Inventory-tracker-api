@@ -41,11 +41,11 @@ async def readiness_check(db: AsyncSession = Depends(get_db)):
     try:
         result = await db.execute(text("SELECT 1"))
         result.scalar()
-        checks["database"] = "ok"
+        checks["database"] = "connected"
     except Exception as e:
         checks["database"] = f"error: {str(e)}"
 
-    all_ok = all(v == "ok" for v in checks.values())
+    all_ok = all(v == "connected" for v in checks.values())
 
     return {
         "status": "ready" if all_ok else "degraded",
