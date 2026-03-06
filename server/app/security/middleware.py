@@ -27,16 +27,29 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         response = await call_next(request)
 
         # ── Prevent XSS ─────────────────────────────────────────────
-        # Content-Security-Policy: only allow resources from same origin
-        response.headers["Content-Security-Policy"] = (
-            "default-src 'self'; "
-            "script-src 'none'; "   # No scripts (this is an API server)
-            "style-src 'none'; "
-            "img-src 'none'; "
-            "frame-ancestors 'none'; "
-            "base-uri 'self'; "
-            "form-action 'self'"
-        )
+        # Content-Security-Policy: relaxed for docs UI, strict for API
+        _docs_paths = ("/docs", "/redoc", "/openapi.json")
+        if request.url.path in _docs_paths:
+            # Swagger UI / ReDoc need CDN JS + CSS + inline scripts
+            response.headers["Content-Security-Policy"] = (
+                "default-src 'self'; "
+                "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
+                "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
+                "img-src 'self' https://fastapi.tiangolo.com data:; "
+                "frame-ancestors 'none'; "
+                "base-uri 'self'; "
+                "form-action 'self'"
+            )
+        else:
+            response.headers["Content-Security-Policy"] = (
+                "default-src 'self'; "
+                "script-src 'none'; "   # No scripts (this is an API server)
+                "style-src 'none'; "
+                "img-src 'none'; "
+                "frame-ancestors 'none'; "
+                "base-uri 'self'; "
+                "form-action 'self'"
+            )
 
         # ── Legacy XSS Protection (for older browsers) ────────────────
         response.headers["X-XSS-Protection"] = "1; mode=block"
